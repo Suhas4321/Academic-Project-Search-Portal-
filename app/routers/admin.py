@@ -20,14 +20,8 @@ logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # Sync/async DB URLs
-ASYNC_DB_URL = os.getenv(
-    "ASYNC_DB_URL",
-    "postgresql+asyncpg://admin:admin123@localhost:5432/mydatabase"
-)
-SYNC_DB_URL = os.getenv(
-    "SYNC_DB_URL",
-    "postgresql://admin:admin123@localhost:5432/mydatabase"
-)
+ASYNC_DB_URL = os.getenv("ASYNC_DB_URL") or os.getenv("DATABASE_URL")
+SYNC_DB_URL = os.getenv("SYNC_DB_URL")
 
 async_engine = create_async_engine(ASYNC_DB_URL, echo=True)
 sync_engine = create_engine(SYNC_DB_URL, echo=True)

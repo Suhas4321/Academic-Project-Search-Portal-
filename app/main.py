@@ -1,6 +1,7 @@
 # app/main.py
 
 import os
+import secrets
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse
@@ -19,7 +20,7 @@ app = FastAPI()
 # Sessions for admin auth
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("SECRET_KEY", "change-me-to-a-secure-key"),
+    secret_key=os.getenv("SECRET_KEY") or secrets.token_urlsafe(32),  # set SECRET_KEY in .env to keep sessions across restarts
 )
 
 # Serve static files under /static
